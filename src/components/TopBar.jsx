@@ -11,11 +11,11 @@ export default function TopBar({ universe }) {
       </button>
       <span className="brand-context">{universe.name}</span>
       <span className="spacer" />
-      <button className="btn btn-kit" onClick={() => navigate(`/${universe.id}/toolkit`)}>
-        <Icon name="toolbox" /> Toolkit
+      <button className="btn btn-kit" aria-label="Toolkit" onClick={() => navigate(`/${universe.id}/toolkit`)}>
+        <Icon name="toolbox" /> <span className="btn-label">Toolkit</span>
       </button>
-      <button className="btn" onClick={() => navigate(`/${universe.id}`)}>
-        <Icon name="map" /> Map
+      <button className="btn" aria-label="Map" onClick={() => navigate(`/${universe.id}`)}>
+        <Icon name="map" /> <span className="btn-label">Map</span>
       </button>
     </div>
   )

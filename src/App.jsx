@@ -38,6 +38,10 @@ export default function App() {
 
       {topic ? <TopicCanvas topic={topic} /> : <Home universe={universe} />}
 
+      <footer className="site-footer">
+        Built by <span className="site-footer-name">Asmi Mitra</span>
+      </footer>
+
       {popup && <Popup popup={popup} siblings={topic?.popups} onClose={closeOverlay} />}
       {route.toolkit && <Toolkit universe={universe} onClose={closeOverlay} />}
     </div>
