@@ -5,6 +5,7 @@ import Icon from './Icon.jsx'
 export default function Toolkit({ universe, onClose }) {
   const { sheetRef, closeRef } = useSheet(onClose)
   const loops = universe.toolkit
+  const countWord = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][loops.length] ?? loops.length
 
   return (
     <div className="overlay" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -15,7 +16,7 @@ export default function Toolkit({ universe, onClose }) {
         </button>
 
         <div className="sheet-kicker">{universe.name} · Global toolkit</div>
-        <h2>Three loops you can use anywhere</h2>
+        <h2>{countWord} {loops.length === 1 ? 'tool' : 'tools'} you can use anywhere</h2>
         <div className="sheet-purpose">
           Cross-cutting habits that show up throughout the whole universe — each one below is written to stand on its
           own, so reading it is enough to remember exactly what to do.

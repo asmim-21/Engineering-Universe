@@ -86,9 +86,12 @@ The app uses hash-based routes, so each view can be linked directly:
 #/software/toolkit         Software Engineering toolkit
 #/topic/<topic-id>         Topic canvas
 #/topic/<topic-id>/<id>    Topic canvas with a concept popup
+#/topic/<topic-id>/toolkit Topic canvas with its universe's toolkit open
 ```
 
 The legacy `#/toolkit` route opens the default Software Engineering toolkit.
+
+Any other hash, or a topic or concept that doesn't exist, shows an in-app "not found" page. For unknown URL paths, GitHub Pages serves [404.html](404.html), which forwards path-style links such as `/topic/bash` to their hash route.
 
 ## Running locally
 

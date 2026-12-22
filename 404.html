@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found — Engineering Universe</title>
+    <script>
+      // GitHub Pages serves this page for any URL path it has no file for. The
+      // app routes with the hash (#/topic/bash), so a path-style link such as
+      // /topic/bash or /programming is forwarded to its hash route instead of
+      // dead-ending here. Anything unrecognised stays on this page.
+      ;(function () {
+        var base = '%BASE_URL%'
+        var path = window.location.pathname
+        if (path.indexOf(base) !== 0) return
+        var rest = path.slice(base.length).replace(/\/+$/, '')
+        var first = rest.split('/')[0]
+        if (['software', 'computer', 'programming', 'topic', 'toolkit'].indexOf(first) !== -1) {
+          window.location.replace(base + '#/' + rest)
+        }
+      })()
+    </script>
+    <link rel="icon" type="image/png" href="/src/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Gaegu:wght@400;700&family=Public+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <style>
+      /* The app renders these as buttons; here they are plain links. */
+      a.brand,
+      a.btn {
+        color: var(--ink);
+        text-decoration: none;
+      }
+      a.btn:hover {
+        color: #fff;
+      }
+      a.btn.btn-kit:hover {
+        color: var(--hl);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <div class="top-bar">
+        <a class="brand" href="%BASE_URL%">
+          <img class="brand-logo" src="/src/logo.png" alt="" />
+          <span class="brand-name">Engineering Universe</span>
+        </a>
+        <span class="spacer"></span>
+        <a class="btn" href="%BASE_URL%" aria-label="Map">
+          <i class="fa-solid fa-map" aria-hidden="true"></i> <span class="btn-label">Map</span>
+        </a>
+      </div>
+
+      <div class="page-wrap">
+        <section class="nf" aria-labelledby="nf-title">
+          <div class="nf-kicker">Error 404 · Off the map</div>
+          <div class="nf-code" aria-hidden="true">4<span class="nf-planet">0</span>4</div>
+          <h1 id="nf-title">This page drifted out of the universe</h1>
+          <p class="nf-blurb">The link may be old or mistyped, or the page may have moved.</p>
+
+          <a class="btn btn-kit nf-back" href="%BASE_URL%">
+            <i class="fa-solid fa-map" aria-hidden="true"></i> Back to the map
+          </a>
+
+          <div class="nf-jump">
+            <div class="nf-jump-label">Or jump into a universe</div>
+            <div class="nf-jump-list">
+              <a class="nf-jump-item" href="%BASE_URL%#/software">
+                <span class="nf-jump-name">Software Engineering</span>
+                <span class="nf-jump-tag">How software is built, delivered, and kept alive.</span>
+              </a>
+              <a class="nf-jump-item" href="%BASE_URL%#/computer">
+                <span class="nf-jump-name">Computer Engineering</span>
+                <span class="nf-jump-tag">How computers run software and why systems behave — or fail — the way they do.</span>
+              </a>
+              <a class="nf-jump-item" href="%BASE_URL%#/programming">
+                <span class="nf-jump-name">Programming</span>
+                <span class="nf-jump-tag">Languages, algorithms, data structures, design patterns, and writing quality code.</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="site-footer">Built by <span class="site-footer-name">Asmi Mitra</span></footer>
+    </div>
+  </body>
+</html>

@@ -1520,3 +1520,154 @@ code {
     font-size: clamp(19px, min(2.6vw, 2.2vh), 26px);
   }
 }
+
+/* ---------- not found (404) ----------
+   Used by the in-app NotFound view and by the static 404.html page. */
+
+.nf {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(36px, 7vw, 72px) 0 8px;
+  text-align: center;
+}
+
+.nf-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.nf-code {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: clamp(5.5rem, 22vw, 11rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin: 10px 0 6px;
+}
+
+/* The zero is drawn as a planet: a highlighter-yellow disc with a tilted,
+   hand-drawn orbit ring around it. */
+.nf-planet {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+}
+
+.nf-planet::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 0.66em;
+  height: 0.66em;
+  transform: translate(-50%, -50%);
+  background: var(--hl);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.nf-planet::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 1.08em;
+  height: 0.3em;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  border: 0.035em solid var(--ink);
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+
+.nf h1 {
+  font-size: clamp(1.75rem, 4.6vw, 2.75rem);
+  text-wrap: balance;
+}
+
+.nf-blurb {
+  font-family: 'Gaegu', cursive;
+  font-size: clamp(19px, 2.6vw, 24px);
+  color: var(--soft);
+  max-width: 32ch;
+  margin: 12px auto 22px;
+  line-height: 1.35;
+}
+
+.nf-back {
+  font-size: 0.75rem;
+  padding: 10px 18px;
+  box-shadow: 3px 4px 0 rgba(25, 28, 26, 0.14);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.nf-jump {
+  margin-top: clamp(30px, 5vw, 46px);
+  padding: 18px;
+  background: #fff;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--hand);
+  box-shadow: 5px 6px 0 rgba(25, 28, 26, 0.14);
+}
+
+.nf-jump-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+  margin-bottom: 12px;
+}
+
+.nf-jump-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nf-jump-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--hand2);
+  text-decoration: none;
+  color: var(--ink);
+  transition: transform 0.14s, box-shadow 0.14s;
+}
+
+.nf-jump-item:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.nf-jump-name {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  line-height: 1.15;
+}
+
+.nf-jump-tag {
+  font-size: 0.8125rem;
+  color: var(--soft);
+  line-height: 1.35;
+}
+
+@media (max-width: 640px) {
+  .nf-jump-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nf-jump-item {
+    transition: none;
+  }
+}

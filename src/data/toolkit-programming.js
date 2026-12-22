@@ -13,8 +13,8 @@ export const toolkit = [
       steps: [
         { icon: 'code', label: 'Syntax & keywords', desc: 'Learn the spelling: variables, literals, operators, comments.', purpose: 'Read and write the basic symbols without looking them up.', question: 'What is this code saying?' },
         { icon: 'tag', label: 'Type system', desc: 'Understand how the language thinks about data: static/dynamic, primitives, references.', purpose: 'Know what data your code can hold and how it flows.', question: 'What type is this value?' },
-        { icon: 'flow', label: 'Control flow', desc: 'If, loops, exceptions — decisions and repetition.', purpose: 'Write code that branches and repeats.', question: 'How do I repeat or branch?' },
-        { icon: 'function', label: 'Functions & scope', desc: 'Define reusable blocks; understand local vs global; parameters and return.', purpose: 'Break work into small, reusable pieces.', question: 'How do I reuse code?' },
+        { icon: 'code-branch', label: 'Control flow', desc: 'If, loops, exceptions — decisions and repetition.', purpose: 'Write code that branches and repeats.', question: 'How do I repeat or branch?' },
+        { icon: 'puzzle-piece', label: 'Functions & scope', desc: 'Define reusable blocks; understand local vs global; parameters and return.', purpose: 'Break work into small, reusable pieces.', question: 'How do I reuse code?' },
         { icon: 'cube', label: 'Classes & objects', desc: 'Bundle data and methods; inheritance; polymorphism.', purpose: 'Model real-world concepts as code structures.', question: 'How do I model concepts?' },
         { icon: 'diagram-project', label: 'Design patterns', desc: 'Standard solutions to common problems in this language.', purpose: 'Use proven idioms instead of reinventing wheels.', question: 'Has someone solved this before?' },
         { icon: 'rocket', label: 'Build real projects', desc: 'Apply everything together; feel the language in use.', purpose: 'Solidify learning by shipping something.', question: 'What can I build now?' }
