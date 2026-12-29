@@ -3,53 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="robots" content="noindex" />
     <title>Page not found — Engineering Universe</title>
-    <script>
-      // GitHub Pages serves this page for any URL path it has no file for. The
-      // app routes with the hash (#/topic/bash), so a path-style link such as
-      // /topic/bash or /programming is forwarded to its hash route instead of
-      // dead-ending here. Anything unrecognised stays on this page.
-      ;(function () {
-        var base = '%BASE_URL%'
-        var path = window.location.pathname
-        if (path.indexOf(base) !== 0) return
-        var rest = path.slice(base.length).replace(/\/+$/, '')
-        var first = rest.split('/')[0]
-        if (['software', 'computer', 'programming', 'topic', 'toolkit'].indexOf(first) !== -1) {
-          window.location.replace(base + '#/' + rest)
-        }
-      })()
-    </script>
+    <script src="/redirect.js"></script>
     <link rel="icon" type="image/png" href="/src/logo.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Gaegu:wght@400;700&family=Public+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
     <link rel="stylesheet" href="/src/styles.css" />
-    <style>
-      /* The app renders these as buttons; here they are plain links. */
-      a.brand,
-      a.btn {
-        color: var(--ink);
-        text-decoration: none;
-      }
-      a.btn:hover {
-        color: #fff;
-      }
-      a.btn.btn-kit:hover {
-        color: var(--hl);
-      }
-    </style>
   </head>
   <body>
     <div class="app">

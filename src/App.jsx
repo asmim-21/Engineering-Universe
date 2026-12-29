@@ -8,12 +8,16 @@ import Popup from './components/Popup.jsx'
 import Toolkit from './components/Toolkit.jsx'
 import NotFound from './components/NotFound.jsx'
 
+// Route ids come from the URL, so only match own keys: a plain lookup would let
+// #/topic/constructor resolve to an inherited Object property and crash the page.
+const lookup = (map, id) => (id && Object.hasOwn(map, id) ? map[id] : null)
+
 export default function App() {
   const route = useRoute()
-  const topic = route.topicId ? topicById[route.topicId] : null
+  const topic = lookup(topicById, route.topicId)
   // A popup only opens over the topic it belongs to, so a link like
   // #/topic/bash/<python-popup> can't show one topic's sheet over another's page.
-  const found = route.popupId ? allPopups[route.popupId] : null
+  const found = lookup(allPopups, route.popupId)
   const popup = found && found.topicId === topic?.id ? found : null
 
   // Unknown hash, unknown topic, or a popup that doesn't exist in this topic.

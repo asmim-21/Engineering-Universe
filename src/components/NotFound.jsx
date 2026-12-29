@@ -3,7 +3,7 @@ import { navigate } from '../router.js'
 import Icon from './Icon.jsx'
 
 // Shown for any hash route that doesn't resolve: an unknown path, topic, or
-// popup. The markup and classes mirror public 404.html (served by GitHub Pages
+// popup. The markup and classes mirror 404.html (served by GitHub Pages
 // for unknown URL paths), so both "not found" pages look the same.
 export default function NotFound({ universe, topic }) {
   const back = topic

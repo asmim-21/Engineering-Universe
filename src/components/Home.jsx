@@ -8,7 +8,7 @@ export default function Home({ universe }) {
 
   return (
     <div className="page-wrap">
-      {/* Toggle between the two universes — the map is shared, the content swaps. */}
+      {/* Toggle between the universes — the map is shared, the content swaps. */}
       <div className="universe-switch" role="tablist" aria-label="Choose a universe">
         {universes.map((u) => (
           <button

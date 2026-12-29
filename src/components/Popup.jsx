@@ -1,10 +1,8 @@
 import { navigate } from '../router.js'
 import { useSheet } from './useSheet.js'
-import VisualModel, { PALETTE } from './VisualModel.jsx'
+import VisualModel, { PALETTE, normalise } from './VisualModel.jsx'
 import Icon from './Icon.jsx'
 import { renderRich } from './richText.jsx'
-
-const stepObj = (s) => (typeof s === 'string' ? { label: s } : s)
 
 function SectionHead({ icon, color, children }) {
   return (
@@ -218,7 +216,7 @@ export default function Popup({ popup, siblings, onClose }) {
   const tone = popup.tone ? `var(--${popup.tone})` : 'var(--ink)'
   const jumpTargets = siblings?.filter((s) => s.id !== popup.id) ?? []
 
-  const steps = (popup.visual?.steps ?? []).map(stepObj)
+  const steps = (popup.visual?.steps ?? []).map(normalise)
   const isPyramid = popup.visual?.kind === 'pyramid'
   const isLoop = !isPyramid && popup.visual?.loop !== false
   const flowLabel = isPyramid ? 'The layers' : isLoop ? 'The loop' : 'The flow'

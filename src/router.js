@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { DEFAULT_UNIVERSE } from './data/content.js'
+import { DEFAULT_UNIVERSE, universeById } from './data/content.js'
 
 // Hash routing keeps the build a single static file set — no server rewrites
 // needed, so it can be served from any static host.
@@ -16,9 +16,7 @@ import { DEFAULT_UNIVERSE } from './data/content.js'
 // Anything else parses to view 'notFound'. App also treats a well-formed route
 // whose topic or popup doesn't exist as not found.
 
-const UNIVERSE_IDS = ['software', 'computer', 'programming']
-
-export function parseHash(hash) {
+function parseHash(hash) {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean)
 
   const notFound = { view: 'notFound', universe: null, topicId: null, popupId: null, toolkit: false }
@@ -33,7 +31,7 @@ export function parseHash(hash) {
   if (parts[0] === 'toolkit' && parts.length === 1) {
     return { view: 'home', universe: DEFAULT_UNIVERSE, topicId: null, popupId: null, toolkit: true }
   }
-  if (UNIVERSE_IDS.includes(parts[0]) && (parts.length === 1 || (parts.length === 2 && parts[1] === 'toolkit'))) {
+  if (Object.hasOwn(universeById, parts[0]) && (parts.length === 1 || (parts.length === 2 && parts[1] === 'toolkit'))) {
     return {
       view: 'home',
       universe: parts[0],

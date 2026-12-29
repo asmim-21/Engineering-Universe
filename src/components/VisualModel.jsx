@@ -14,7 +14,7 @@ export const PALETTE = [
 ]
 
 // Steps may be plain strings or { icon, label, desc }; normalise to objects.
-const normalise = (step) => (typeof step === 'string' ? { label: step } : step)
+export const normalise = (step) => (typeof step === 'string' ? { label: step } : step)
 
 // Compare two measured geometries so we can skip redundant re-renders when a
 // ResizeObserver fires without anything actually moving. Sub-pixel wobble is

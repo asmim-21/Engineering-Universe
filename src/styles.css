@@ -3,6 +3,10 @@
    elements (badges, connectors, modal chrome) use normal flow layout
    instead of fragile absolute positioning that could overlap content. */
 
+@import '@fortawesome/fontawesome-free/css/fontawesome.css';
+@import '@fortawesome/fontawesome-free/css/solid.css';
+@import './fonts/fonts.css';
+
 :root {
   --paper: #f7f6f1;
   --line: #e4e2d8;
@@ -1670,4 +1674,17 @@ code {
   .nf-jump-item {
     transition: none;
   }
+}
+
+/* 404.html: the app renders these as buttons; there they are plain links. */
+a.brand,
+a.btn {
+  color: var(--ink);
+  text-decoration: none;
+}
+a.btn:hover {
+  color: #fff;
+}
+a.btn.btn-kit:hover {
+  color: var(--hl);
 }

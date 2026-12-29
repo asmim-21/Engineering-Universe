@@ -96,19 +96,20 @@ Any other hash, or a topic or concept that doesn't exist, shows an in-app "not f
 ## Running locally
 
 ```bash
-npm install
+npm ci
 npm run dev      # http://localhost:5173
 npm run build    # static output in dist/
 npm run preview  # serve the built site locally
 ```
 
-Requires Node 18+.
+Requires Node 20.19+ or 22.12+.
 
 ## Tech stack
 
 The site is intentionally lightweight:
 
 - React 18 + Vite
+- Self-hosted fonts and Font Awesome icons (no third-party requests)
 - Plain CSS for the hand-drawn, sketchnote-style visual feel
 - Hash-based routing for simple static deployment without server rewrites
 - Content stored in data files rather than embedded in UI components

@@ -1,12 +1,8 @@
-// Thin wrapper around Font Awesome (loaded via CDN in index.html).
-// Usage: <Icon name="rocket" /> or <Icon name="star" variant="regular" />
+// Thin wrapper around Font Awesome (solid set, bundled by styles.css).
+// Usage: <Icon name="rocket" />
 
-export default function Icon({ name, variant = 'solid', className = '', style }) {
+export default function Icon({ name, className = '' }) {
   return (
-    <i
-      className={`fa-${variant} fa-${name} ${className}`.trim()}
-      style={style}
-      aria-hidden="true"
-    />
+    <i className={`fa-solid fa-${name} ${className}`.trim()} aria-hidden="true" />
   )
 }
